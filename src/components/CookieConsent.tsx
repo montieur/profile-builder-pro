@@ -1,12 +1,15 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Cookie, X } from "lucide-react";
+import { Link } from "react-router-dom";
+import { updateConsent } from "@/lib/analytics";
 
 const CookieConsent = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const consent = localStorage.getItem("cookie-consent");
+    if (consent === "accepted") updateConsent(true);
     if (!consent) {
       // Small delay to avoid flash on page load
       const timer = setTimeout(() => setIsVisible(true), 1000);
@@ -17,25 +20,13 @@ const CookieConsent = () => {
   const handleAccept = () => {
     localStorage.setItem("cookie-consent", "accepted");
     setIsVisible(false);
-    // Re-enable GA tracking if it was blocked
-    const win = window as Window & { gtag?: (...args: unknown[]) => void };
-    if (win.gtag) {
-      win.gtag("consent", "update", {
-        analytics_storage: "granted",
-      });
-    }
+    updateConsent(true);
   };
 
   const handleDecline = () => {
     localStorage.setItem("cookie-consent", "declined");
     setIsVisible(false);
-    // Disable GA tracking
-    const win = window as Window & { gtag?: (...args: unknown[]) => void };
-    if (win.gtag) {
-      win.gtag("consent", "update", {
-        analytics_storage: "denied",
-      });
-    }
+    updateConsent(false);
   };
 
   return (
@@ -62,13 +53,9 @@ const CookieConsent = () => {
                     Este site utiliza cookies para análise de tráfego e melhorar sua experiência. 
                     Em conformidade com a LGPD (Lei Geral de Proteção de Dados), solicitamos seu 
                     consentimento para coletar dados de navegação.{" "}
-                    <a
-                      href="#"
-                      className="text-primary hover:underline"
-                      onClick={(e) => e.preventDefault()}
-                    >
+                    <Link to="/privacidade" className="text-primary hover:underline">
                       Saiba mais
-                    </a>
+                    </Link>
                   </p>
                 </div>
               </div>
