@@ -5,13 +5,13 @@ Publicado em https://jordymonteiro.tec.br
 
 ## Stack
 
-Vite · React 18 · TypeScript · Tailwind CSS · shadcn/ui · Framer Motion · Vitest
+Vite · React 18 · TypeScript · Tailwind CSS · Framer Motion · Vitest
 
 ## Desenvolvimento
 
 ```bash
 npm ci
-npm run dev      # http://localhost:8080
+npm run dev      # http://localhost:5173
 npm run build    # gera ./dist
 npm run lint
 npm test
