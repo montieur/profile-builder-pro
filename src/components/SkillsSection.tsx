@@ -13,11 +13,15 @@ const skillCategories = [
   },
   {
     title: "Drones & Aerofotogrametria",
-    skills: ["Pilotagem de RPAS", "Metashape (Agisoft)", "Drone2Map (ESRI)", "Planejamento de Voos", "Processamento de Imagens Aéreas", "MDT/MDS", "Ortofotos", "Fotogrametria Digital"],
+    skills: ["Pilotagem de RPAS", "Metashape (Agisoft)", "Drone2Map (ESRI)", "Planejamento de Voos", "Processamento de Imagens Aéreas", "MDT/MDS", "Ortofotos", "Fotogrametria Digital", "LiDAR", "OpenDroneMap", "RTK/PPK (RBMC, GEODNET)", "Relatórios PEC-PCD"],
   },
   {
     title: "Imageamento Terrestre 360°",
-    skills: ["Captura de Imagens 360°", "Câmeras Panorâmicas", "Street View", "Mapeamento Mobile", "Georreferenciamento de Imagens", "Inspeção Visual Remota", "Documentação de Campo"],
+    skills: ["Captura de Imagens 360°", "Câmeras Panorâmicas", "Street View", "Mapeamento Mobile", "Georreferenciamento de Imagens", "Inspeção Visual Remota", "Documentação de Campo", "Pipeline 360° com pose RTK"],
+  },
+  {
+    title: "Programação & Automação",
+    skills: ["Python", "PyQGIS", "Processamento em Lote", "GeoPackage", "JavaScript", "Git e GitHub", "Dados Abertos (IBGE, OSM)"],
   },
   {
     title: "Sensoriamento Remoto",
