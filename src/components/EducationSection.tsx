@@ -19,9 +19,6 @@ const education = [
     current: false,
     disciplines: [
       "Deep Learning",
-      "Reinforcement Learning",
-      "Engenharia de Software para IA",
-      "Classificação e Predição",
     ],
   },
   {
