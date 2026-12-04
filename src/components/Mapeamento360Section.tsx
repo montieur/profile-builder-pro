@@ -94,12 +94,12 @@ const Mapeamento360Section = () => {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [indiceFrente, setIndiceFrente] = useState(0);
-  const [foto, setFoto] = useState(1);
+  const [foto, setFoto] = useState(0);
   const frente = frentes360[indiceFrente];
 
   const escolherFrente = (i: number) => {
     setIndiceFrente(i);
-    setFoto(1);
+    setFoto(0);
   };
 
   return (
@@ -156,29 +156,23 @@ const Mapeamento360Section = () => {
             </ul>
           </div>
 
-          {frente.panoramas ? (
-            <Panorama src={caminho360(frente, foto, "pano")} alt={`${frente.nome} – panorâmica ${foto}`} />
-          ) : (
-            <img
-              src={caminho360(frente, foto)}
-              alt={`${frente.nome} – vista ${foto}`}
-              loading="lazy"
-              className="h-[260px] w-full rounded-xl border border-border object-cover sm:h-[340px] md:h-[400px]"
-            />
-          )}
+          <Panorama
+            src={caminho360(frente.imagens[foto])}
+            alt={`${frente.nome} – panorâmica ${foto + 1}`}
+          />
 
           <div className="mt-3 grid grid-cols-5 gap-2 md:gap-3">
-            {Array.from({ length: frente.fotos }, (_, i) => i + 1).map((n) => (
+            {frente.imagens.map((img, i) => (
               <button
-                key={n}
-                onClick={() => setFoto(n)}
-                aria-label={`${frente.nome} – ${frente.panoramas ? "panorâmica" : "vista"} ${n}`}
-                aria-pressed={n === foto}
+                key={`${img.slug}-${img.n}`}
+                onClick={() => setFoto(i)}
+                aria-label={`${frente.nome} – panorâmica ${i + 1}`}
+                aria-pressed={i === foto}
                 className={`relative aspect-[16/10] overflow-hidden rounded-lg border-2 transition-all ${
-                  n === foto ? "border-primary" : "border-transparent opacity-70 hover:opacity-100"
+                  i === foto ? "border-primary" : "border-transparent opacity-70 hover:opacity-100"
                 }`}
               >
-                <img src={caminho360(frente, n, "t")} alt="" loading="lazy" className="h-full w-full object-cover" />
+                <img src={caminho360(img, "t")} alt="" loading="lazy" className="h-full w-full object-cover" />
               </button>
             ))}
           </div>

@@ -1,58 +1,54 @@
+export interface Imagem360 {
+  slug: string;
+  n: number;
+}
+
 export interface Frente360 {
   slug: string;
   nome: string;
   /** Linhas de destaque exibidas sob o nome. */
   detalhes: string[];
-  /** Quando false, só há fotos de rua (sem panorâmica 360° completa). */
-  panoramas: boolean;
-  fotos: number;
+  imagens: Imagem360[];
 }
+
+const cinco = (slug: string): Imagem360[] => [1, 2, 3, 4, 5].map((n) => ({ slug, n }));
 
 export const frentes360: Frente360[] = [
   {
-    slug: "01-ipojuca-orla",
-    nome: "Ipojuca – Orla",
-    detalhes: ["24 gravações · 18 h de captura · 190 km", "41.788 panorâmicas refinadas (13.504 × 6.752 px)"],
-    panoramas: true,
-    fotos: 5,
+    slug: "ipojuca",
+    nome: "Ipojuca",
+    detalhes: [
+      "48 gravações · 428 km percorridos (Orla, Sede e Nossa Senhora do Ó)",
+      "93.288 panorâmicas refinadas (13.504 × 6.752 px)",
+    ],
+    imagens: [
+      ...cinco("01-ipojuca-orla"),
+      ...cinco("02-ipojuca-sede"),
+      ...cinco("03-ipojuca-nossa-senhora-do-o"),
+    ],
   },
-  {
-    slug: "02-ipojuca-sede",
-    nome: "Ipojuca – Sede",
-    detalhes: ["10 gravações · 7 h 24 de captura · 81 km", "15.616 panorâmicas refinadas"],
-    panoramas: true,
-    fotos: 5,
-  },
-  {
-    slug: "03-ipojuca-nossa-senhora-do-o",
-    nome: "Ipojuca – Nossa Senhora do Ó",
-    detalhes: ["14 gravações · 15 h de captura · 157 km", "35.884 panorâmicas refinadas"],
-    panoramas: true,
-    fotos: 5,
-  },
-  { slug: "04-cuite", nome: "Cuité", detalhes: ["28,5 mil imagens 360° processadas"], panoramas: true, fotos: 5 },
-  { slug: "05-pitimbu", nome: "Pitimbu", detalhes: ["30,6 mil imagens 360° processadas"], panoramas: true, fotos: 5 },
+  { slug: "04-cuite", nome: "Cuité", detalhes: ["28,5 mil imagens 360° processadas"], imagens: cinco("04-cuite") },
+  { slug: "05-pitimbu", nome: "Pitimbu", detalhes: ["30,6 mil imagens 360° processadas"], imagens: cinco("05-pitimbu") },
   {
     slug: "07-maceio",
     nome: "Maceió",
-    detalhes: ["+880 mil panorâmicas georreferenciadas · ~2.900 km de vias", "+430 gravações · fluxo com publicação no Mapillary"],
-    panoramas: true,
-    fotos: 5,
+    detalhes: ["+880 mil panorâmicas georreferenciadas · ~2.900 km de vias", "+430 gravações processadas"],
+    imagens: cinco("07-maceio"),
   },
 ];
 
 export const outrasFrentes = [
-  { nome: "Vitória de Santo Antão", detalhe: "52 gravações · 51 h 15 · 597 km · 180 mil capturas" },
-  { nome: "Riacho da Cruz", detalhe: "5 gravações · 2 h · 36 km · 15,7 mil capturas" },
-  { nome: "Messias Targino", detalhe: "4 gravações · 1 h 13 · 26 km · 7,8 mil capturas" },
+  { nome: "Vitória de Santo Antão", detalhe: "52 gravações · 597 km · 180 mil capturas" },
+  { nome: "Riacho da Cruz", detalhe: "5 gravações · 36 km · 15,7 mil capturas" },
+  { nome: "Messias Targino", detalhe: "4 gravações · 26 km · 7,8 mil capturas" },
 ];
 
 export const resumo360 = [
-  { valor: "95 h", rotulo: "de captura com GPS em 110 gravações" },
   { valor: "~3.970 km", rotulo: "de vias percorridas" },
+  { valor: "110", rotulo: "gravações com GPS registrado" },
   { valor: "~1,28 mi", rotulo: "de imagens 360° (capturas e panorâmicas)" },
   { valor: "93.288", rotulo: "panorâmicas refinadas em Ipojuca (13.504 × 6.752 px)" },
 ];
 
-export const caminho360 = (f: Frente360, n: number, tipo: "rua" | "pano" | "t" = "rua") =>
-  `/360/${f.slug}-${n}${tipo === "pano" ? "-pano" : tipo === "t" ? "-t" : ""}.jpg`;
+export const caminho360 = (i: Imagem360, tipo: "pano" | "t" = "pano") =>
+  `/360/${i.slug}-${i.n}${tipo === "pano" ? "-pano" : "-t"}.jpg`;
