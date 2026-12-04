@@ -12,21 +12,21 @@ export const frentes360: Frente360[] = [
   {
     slug: "01-ipojuca-orla",
     nome: "Ipojuca – Orla",
-    detalhes: ["24 gravações · 18 h de captura · 190 km", "41.788 panorâmicas refinadas (13.504 × 6.752 px)"],
+    detalhes: ["24 gravações · 190 km percorridos", "41.788 panorâmicas refinadas (13.504 × 6.752 px)"],
     panoramas: true,
     fotos: 5,
   },
   {
     slug: "02-ipojuca-sede",
     nome: "Ipojuca – Sede",
-    detalhes: ["10 gravações · 7 h 24 de captura · 81 km", "15.616 panorâmicas refinadas"],
+    detalhes: ["10 gravações · 81 km percorridos", "15.616 panorâmicas refinadas"],
     panoramas: true,
     fotos: 5,
   },
   {
     slug: "03-ipojuca-nossa-senhora-do-o",
     nome: "Ipojuca – Nossa Senhora do Ó",
-    detalhes: ["14 gravações · 15 h de captura · 157 km", "35.884 panorâmicas refinadas"],
+    detalhes: ["14 gravações · 157 km percorridos", "35.884 panorâmicas refinadas"],
     panoramas: true,
     fotos: 5,
   },
@@ -42,14 +42,14 @@ export const frentes360: Frente360[] = [
 ];
 
 export const outrasFrentes = [
-  { nome: "Vitória de Santo Antão", detalhe: "52 gravações · 51 h 15 · 597 km · 180 mil capturas" },
-  { nome: "Riacho da Cruz", detalhe: "5 gravações · 2 h · 36 km · 15,7 mil capturas" },
-  { nome: "Messias Targino", detalhe: "4 gravações · 1 h 13 · 26 km · 7,8 mil capturas" },
+  { nome: "Vitória de Santo Antão", detalhe: "52 gravações · 597 km · 180 mil capturas" },
+  { nome: "Riacho da Cruz", detalhe: "5 gravações · 36 km · 15,7 mil capturas" },
+  { nome: "Messias Targino", detalhe: "4 gravações · 26 km · 7,8 mil capturas" },
 ];
 
 export const resumo360 = [
-  { valor: "95 h", rotulo: "de captura com GPS em 110 gravações" },
   { valor: "~3.970 km", rotulo: "de vias percorridas" },
+  { valor: "110", rotulo: "gravações com GPS registrado" },
   { valor: "~1,28 mi", rotulo: "de imagens 360° (capturas e panorâmicas)" },
   { valor: "93.288", rotulo: "panorâmicas refinadas em Ipojuca (13.504 × 6.752 px)" },
 ];
