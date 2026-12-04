@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import HistoricoComplementar from "@/components/HistoricoComplementar";
 import { FileText, BookOpen, Mic } from "lucide-react";
 
 const publications = [
@@ -173,6 +174,8 @@ const PublicationsSection = () => {
               </div>
             </div>
           </div>
+
+          <HistoricoComplementar />
         </motion.div>
       </div>
     </section>
