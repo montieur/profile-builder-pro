@@ -49,6 +49,11 @@ const AboutSection = () => {
                   aéreas, aerofotogrametria, cartografia digital, produção de mapas 
                   temáticos e modelagem geográfica.
                 </p>
+                <p>
+                  Desenvolvo ferramentas em Python e PyQGIS para automatizar fluxos de
+                  geoprocessamento em escala, do processamento de fotos de drone e LiDAR
+                  à auditoria de imagens 360°, com projetos publicados no GitHub.
+                </p>
                 <p className="text-foreground font-medium">
                   Minha missão é transformar dados geoespaciais em inteligência 
                   territorial, apoiando a tomada de decisão com precisão e inovação 

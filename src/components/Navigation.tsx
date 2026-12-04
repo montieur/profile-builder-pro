@@ -6,6 +6,7 @@ const navItems = [
   { label: "Início", href: "#" },
   { label: "Sobre", href: "#sobre" },
   { label: "Experiência", href: "#experiencia" },
+  { label: "Projetos", href: "#projetos" },
   { label: "Formação", href: "#formacao" },
   { label: "Habilidades", href: "#habilidades" },
   { label: "Publicações", href: "#publicacoes" },
