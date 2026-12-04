@@ -114,9 +114,8 @@ const Mapeamento360Section = () => {
             Mapeamento Terrestre <span className="gradient-text">360°</span>
           </h2>
           <p className="text-muted-foreground max-w-3xl -mt-6 mb-10 leading-relaxed">
-            Levantamento de vias com Mosaic M51 (6 câmeras, GPS externo a 10 Hz, vídeo a 120 Mbps) montado em
-            veículo, gerando panorâmicas 360° georreferenciadas. Cada imagem carrega posição e orientação
-            (X, Y, Z, roll, pitch, yaw).
+            Levantamento de vias com câmera 360° montada em veículo, gerando panorâmicas georreferenciadas,
+            com posição e orientação registradas em cada imagem.
           </p>
 
           <div className="grid grid-cols-2 gap-4 mb-10 lg:grid-cols-4">
