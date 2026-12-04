@@ -35,10 +35,6 @@ const skillCategories = [
     title: "Coleta de Dados",
     skills: ["ArcGIS Survey123", "Coleta Georreferenciada", "Formulários de Campo", "GPS/GNSS"],
   },
-  {
-    title: "Idiomas",
-    skills: ["Inglês – nível intermediário", "Espanhol – nível intermediário"],
-  },
 ];
 
 const SkillsSection = () => {
