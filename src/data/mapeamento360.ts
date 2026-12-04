@@ -33,13 +33,6 @@ export const frentes360: Frente360[] = [
   { slug: "04-cuite", nome: "Cuité", detalhes: ["28,5 mil imagens 360° processadas"], panoramas: true, fotos: 5 },
   { slug: "05-pitimbu", nome: "Pitimbu", detalhes: ["30,6 mil imagens 360° processadas"], panoramas: true, fotos: 5 },
   {
-    slug: "06-cabedelo",
-    nome: "Cabedelo",
-    detalhes: ["2.220 imagens de rua selecionadas e organizadas por rota"],
-    panoramas: false,
-    fotos: 5,
-  },
-  {
     slug: "07-maceio",
     nome: "Maceió",
     detalhes: ["+880 mil panorâmicas georreferenciadas · ~2.900 km de vias", "+430 gravações · fluxo com publicação no Mapillary"],
@@ -52,7 +45,6 @@ export const outrasFrentes = [
   { nome: "Vitória de Santo Antão", detalhe: "52 gravações · 51 h 15 · 597 km · 180 mil capturas" },
   { nome: "Riacho da Cruz", detalhe: "5 gravações · 2 h · 36 km · 15,7 mil capturas" },
   { nome: "Messias Targino", detalhe: "4 gravações · 1 h 13 · 26 km · 7,8 mil capturas" },
-  { nome: "João Pessoa (amostra)", detalhe: "1 gravação · 29 min · 9 km · 2,6 mil capturas" },
 ];
 
 export const resumo360 = [
