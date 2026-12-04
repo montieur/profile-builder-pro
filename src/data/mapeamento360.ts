@@ -18,7 +18,7 @@ export const frentes360: Frente360[] = [
     slug: "ipojuca",
     nome: "Ipojuca",
     detalhes: [
-      "48 gravações · 428 km percorridos (Orla, Sede e Nossa Senhora do Ó)",
+      "428 km percorridos (Orla, Sede e Nossa Senhora do Ó)",
       "93.288 panorâmicas refinadas (13.504 × 6.752 px)",
     ],
     imagens: [
@@ -32,20 +32,20 @@ export const frentes360: Frente360[] = [
   {
     slug: "07-maceio",
     nome: "Maceió",
-    detalhes: ["+880 mil panorâmicas georreferenciadas · ~2.900 km de vias", "+430 gravações processadas"],
+    detalhes: ["~2.900 km de vias mapeadas", "+880 mil panorâmicas georreferenciadas"],
     imagens: cinco("07-maceio"),
   },
 ];
 
 export const outrasFrentes = [
-  { nome: "Vitória de Santo Antão", detalhe: "52 gravações · 597 km · 180 mil capturas" },
-  { nome: "Riacho da Cruz", detalhe: "5 gravações · 36 km · 15,7 mil capturas" },
-  { nome: "Messias Targino", detalhe: "4 gravações · 26 km · 7,8 mil capturas" },
+  { nome: "Vitória de Santo Antão", detalhe: "597 km · 180 mil capturas" },
+  { nome: "Riacho da Cruz", detalhe: "36 km · 15,7 mil capturas" },
+  { nome: "Messias Targino", detalhe: "26 km · 7,8 mil capturas" },
 ];
 
 export const resumo360 = [
   { valor: "~3.970 km", rotulo: "de vias percorridas" },
-  { valor: "110", rotulo: "gravações com GPS registrado" },
+  { valor: "~2.900 km", rotulo: "só em Maceió; ~1.100 km nas demais cidades" },
   { valor: "~1,28 mi", rotulo: "de imagens 360° (capturas e panorâmicas)" },
   { valor: "93.288", rotulo: "panorâmicas refinadas em Ipojuca (13.504 × 6.752 px)" },
 ];
