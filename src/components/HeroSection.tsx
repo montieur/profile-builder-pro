@@ -55,8 +55,8 @@ const HeroSection = () => {
               transition={{ delay: 0.4 }}
               className="text-lg md:text-xl text-muted-foreground max-w-xl mb-8 leading-relaxed"
             >
-              Especialista em Geotecnologias, Drones e SIG, transformando dados 
-              geoespaciais em soluções inteligentes para o território.
+              Especialista em Geotecnologias, Drones, LiDAR, Mapeamento 360° e SIG, 
+              transformando dados geoespaciais em soluções inteligentes para o território.
             </motion.p>
 
             <motion.div

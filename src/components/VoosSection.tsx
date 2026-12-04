@@ -12,11 +12,96 @@ const videoSrc = (v: Voo) => `/voos/${v.slug}.mp4`;
 const totalMinutos = voos.reduce((s, v) => s + v.minutos, 0);
 const minutosPorDrone = (d: Drone) => voos.filter((v) => v.drone === d).reduce((s, v) => s + v.minutos, 0);
 
+/** Capa em vídeo: toca em loop, mudo, só enquanto está visível (e respeita "reduzir movimento"). */
+const CapaVideo = ({ voo }: { voo: Voo }) => {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([entrada]) => {
+        if (entrada.isIntersecting) el.play().catch(() => undefined);
+        else el.pause();
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      src={videoSrc(voo)}
+      poster={foto(voo, voo.capa, true)}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden="true"
+      className="h-full w-full object-cover"
+    />
+  );
+};
+
+/** Capa em slide: alterna as fotos com fade, só enquanto visível (e respeita "reduzir movimento"). */
+const CapaSlides = ({ voo, indice }: { voo: Voo; indice: number }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [atual, setAtual] = useState(voo.capa);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    // atrasos diferentes por cartão para as trocas não acontecerem todas juntas
+    const atraso = (indice % 4) * 700;
+    let inicio: ReturnType<typeof setTimeout> | undefined;
+    const parar = () => {
+      clearTimeout(inicio);
+      clearInterval(timer);
+    };
+    const io = new IntersectionObserver(
+      ([entrada]) => {
+        parar();
+        if (!entrada.isIntersecting) return;
+        inicio = setTimeout(() => {
+          timer = setInterval(() => setAtual((n) => (n % voo.fotos) + 1), 3200);
+        }, atraso);
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => {
+      parar();
+      io.disconnect();
+    };
+  }, [voo.fotos, indice]);
+
+  return (
+    <div ref={ref} className="relative h-full w-full">
+      {Array.from({ length: voo.fotos }, (_, n) => (
+        <img
+          key={n}
+          src={foto(voo, n + 1, true)}
+          alt={n + 1 === voo.capa ? `Vista aérea de ${voo.nome}` : ""}
+          loading="lazy"
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+            n + 1 === atual ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
+    </div>
+  );
+};
+
 /** Visualizador em tela cheia: fotos do projeto e, quando existe, o vídeo. */
 const Lightbox = ({ voo, onClose }: { voo: Voo; onClose: () => void }) => {
   const total = voo.fotos + (voo.video ? 1 : 0);
-  const [i, setI] = useState(voo.capa - 1);
-  const ehVideo = voo.video && i === voo.fotos;
+  // com vídeo, o slide 0 é o vídeo e os seguintes são as fotos 1..n
+  const [i, setI] = useState(voo.video ? 0 : voo.capa - 1);
+  const ehVideo = voo.video && i === 0;
+  const numFoto = (idx: number) => (voo.video ? idx : idx + 1);
 
   const anterior = useCallback(() => setI((x) => (x - 1 + total) % total), [total]);
   const proxima = useCallback(() => setI((x) => (x + 1) % total), [total]);
@@ -92,8 +177,8 @@ const Lightbox = ({ voo, onClose }: { voo: Voo; onClose: () => void }) => {
         ) : (
           <img
             key={i}
-            src={foto(voo, i + 1)}
-            alt={`${voo.nome}: foto ${i + 1} de ${voo.fotos}`}
+            src={foto(voo, numFoto(i))}
+            alt={`${voo.nome}: foto ${numFoto(i)} de ${voo.fotos}`}
             onClick={(e) => e.stopPropagation()}
             className="max-h-full max-w-full rounded-lg object-contain"
           />
@@ -116,17 +201,17 @@ const Lightbox = ({ voo, onClose }: { voo: Voo; onClose: () => void }) => {
           <button
             key={n}
             onClick={() => setI(n)}
-            aria-label={voo.video && n === voo.fotos ? "Vídeo" : `Foto ${n + 1}`}
+            aria-label={voo.video && n === 0 ? "Vídeo" : `Foto ${numFoto(n)}`}
             className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-md border-2 transition-all md:h-14 md:w-20 ${
               n === i ? "border-primary opacity-100" : "border-transparent opacity-60 hover:opacity-100"
             }`}
           >
             <img
-              src={foto(voo, voo.video && n === voo.fotos ? voo.capa : n + 1, true)}
+              src={foto(voo, voo.video && n === 0 ? voo.capa : numFoto(n), true)}
               alt=""
               className="h-full w-full object-cover"
             />
-            {voo.video && n === voo.fotos && (
+            {voo.video && n === 0 && (
               <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-white">
                 <Play size={16} fill="currentColor" />
               </span>
@@ -212,19 +297,20 @@ const VoosSection = () => {
           </div>
 
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
-            {lista.map((v) => (
+            {lista.map((v, indice) => (
               <button
                 key={v.slug}
                 onClick={() => setAberto(v)}
                 aria-label={`Abrir fotos e vídeo de ${v.nome}`}
                 className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-card text-left transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-[0_0_30px_hsl(210_100%_50%/0.2)]"
               >
-                <img
-                  src={foto(v, v.capa, true)}
-                  alt={`Vista aérea de ${v.nome}`}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
+                <div className="h-full w-full transition-transform duration-500 group-hover:scale-110">
+                  {v.video ? (
+                    <CapaVideo voo={v} />
+                  ) : (
+                    <CapaSlides voo={v} indice={indice} />
+                  )}
+                </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                 {v.video && (
                   <span className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-background/80 px-2 py-1 text-[11px] font-medium text-primary backdrop-blur border border-primary/30">
