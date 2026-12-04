@@ -47,6 +47,13 @@ const education = [
     ],
   },
   {
+    degree: "Pós-Graduação Lato Sensu em Docência em Ciência e Tecnologia da Informação",
+    institution: "FACUMINAS",
+    type: "Pós-graduação Lato Sensu",
+    period: "Concluído em Abr 2026",
+    current: false,
+  },
+  {
     degree: "Pós-Graduação Lato Sensu em Geomarketing e Inteligência de Mercado",
     institution: "FACUMINAS",
     type: "Pós-graduação Lato Sensu",
@@ -63,10 +70,22 @@ const education = [
 
 const certifications = [
   {
+    name: "Avaliação Teórica – Piloto de Drone",
+    institution: "ANAC (Agência Nacional de Aviação Civil)",
+    year: "2026",
+    highlight: "Aprovado no Centro de Treinamento da ANAC",
+  },
+  {
     name: "CORPAS – Operações com Drones (30h)",
     institution: "ENAP (Escola Nacional de Administração Pública)",
     year: "2025",
     highlight: "Nota final: 100",
+  },
+  {
+    name: "Processamento de Imagens de Drone no Agisoft Metashape (4h)",
+    institution: "Curso ministrado por mim · ortofotos e MDT/MDS",
+    year: "2025",
+    highlight: "Ministrante",
   },
   {
     name: "Spatial Data Science: The New Frontier in Analytics (MOOC)",
@@ -102,6 +121,21 @@ const certifications = [
     name: "Mapeamento Aéreo e Topografia com Drones",
     institution: "Udemy",
     year: "2021",
+  },
+  {
+    name: "Creating Optimized Routes Using ArcGIS Pro / GIS Basics / Telling Stories with GIS Maps",
+    institution: "Esri Academy",
+    year: "2020",
+  },
+  {
+    name: "Using GIS to Solve Problems / Getting Started with Spatial Analysis / ArcGIS Pro Basics",
+    institution: "Esri Academy",
+    year: "2019",
+  },
+  {
+    name: "Trilhas de Aprendizagem em Geotecnologias e em Topografia (20h cada)",
+    institution: "Instituto GEOeduc",
+    year: "2016–2017",
   },
 ];
 

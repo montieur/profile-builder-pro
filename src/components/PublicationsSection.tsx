@@ -62,6 +62,8 @@ const events = [
   { name: "XVIII Simpósio Brasileiro de Sensoriamento Remoto", location: "Santos/SP", year: "2017" },
   { name: "XVII Simpósio Internacional SELPER", location: "Natal/RN", year: "2016" },
   { name: "XXVI Congresso Brasileiro de Cartografia e V Congresso Brasileiro de Geoprocessamento", location: "Gramado/RS", year: "2015" },
+  { name: "Séries MundoGEO e GEOeduc – Fotogrametria com Drones na Prática, Drones DJI, Drones na Topografia e na Inspeção de Obra, InovaGeo", location: "Online", year: "2016–2017" },
+  { name: "Monitoramento de Secas da América do Sul com Produtos de Sensoriamento Remoto", location: "UFPB", year: "2015" },
   { name: "X Semana de Ciência e Tecnologia do IFPB", location: "João Pessoa/PB", year: "2015" },
   { name: "X Jornada de Educação em Sensoriamento Remoto no Âmbito do Mercosul", location: "João Pessoa/PB", year: "2015" },
 ];
