@@ -61,9 +61,9 @@ const projects: Project[] = [
     subtitle: "Planejador de voo fotogramétrico",
     image: aeroplan,
     description:
-      "Importa KML, KMZ, GeoJSON e SHP, verifica o espaço aéreo, estima GSD, imagens, pontos LiDAR e dias de campanha, analisa o clima de 14 dias e encontra bases RBMC (IBGE) e GEODNET até 50 km da área. Exporta PDF, KML para o DJI Pilot 2 e GeoPackage.",
+      "Importa KML, KMZ, GeoJSON e SHP, verifica o espaço aéreo, estima GSD, imagens, pontos LiDAR e dias de campanha, analisa o clima de 14 dias e encontra bases RBMC (IBGE) e NTRIP até 50 km da área. Exporta PDF, KML para o DJI Pilot 2 e GeoPackage.",
     highlight: "Do planejamento à base RTK em um só fluxo, em SIRGAS 2000 / UTM.",
-    tags: ["JavaScript", "Python", "RBMC / GEODNET", "SIRGAS 2000"],
+    tags: ["JavaScript", "Python", "RBMC / NTRIP", "SIRGAS 2000"],
     repo: "https://github.com/montieur/aeroplan-photogrammetry-planner",
   },
   {

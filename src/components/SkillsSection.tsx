@@ -13,7 +13,7 @@ const skillCategories = [
   },
   {
     title: "Drones & Aerofotogrametria",
-    skills: ["Pilotagem de RPAS", "DJI Matrice 400", "DJI Mavic 3 Enterprise", "Metashape (Agisoft)", "Drone2Map (ESRI)", "Planejamento de Voos", "Processamento de Imagens Aéreas", "MDT/MDS", "Ortofotos", "Fotogrametria Digital", "LiDAR", "OpenDroneMap", "RTK/PPK (RBMC, GEODNET)", "Relatórios PEC-PCD"],
+    skills: ["Pilotagem de RPAS", "DJI Matrice 400", "DJI Mavic 3 Enterprise", "Metashape (Agisoft)", "Drone2Map (ESRI)", "Planejamento de Voos", "Processamento de Imagens Aéreas", "MDT/MDS", "Ortofotos", "Fotogrametria Digital", "LiDAR", "OpenDroneMap", "RTK/PPK (RBMC, NTRIP)", "Relatórios PEC-PCD"],
   },
   {
     title: "Imageamento Terrestre 360°",
