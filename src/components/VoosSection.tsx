@@ -45,6 +45,56 @@ const CapaVideo = ({ voo }: { voo: Voo }) => {
   );
 };
 
+/** Capa em slide: alterna as fotos com fade, só enquanto visível (e respeita "reduzir movimento"). */
+const CapaSlides = ({ voo, indice }: { voo: Voo; indice: number }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [atual, setAtual] = useState(voo.capa);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    // atrasos diferentes por cartão para as trocas não acontecerem todas juntas
+    const atraso = (indice % 4) * 700;
+    let inicio: ReturnType<typeof setTimeout> | undefined;
+    const parar = () => {
+      clearTimeout(inicio);
+      clearInterval(timer);
+    };
+    const io = new IntersectionObserver(
+      ([entrada]) => {
+        parar();
+        if (!entrada.isIntersecting) return;
+        inicio = setTimeout(() => {
+          timer = setInterval(() => setAtual((n) => (n % voo.fotos) + 1), 3200);
+        }, atraso);
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => {
+      parar();
+      io.disconnect();
+    };
+  }, [voo.fotos, indice]);
+
+  return (
+    <div ref={ref} className="relative h-full w-full">
+      {Array.from({ length: voo.fotos }, (_, n) => (
+        <img
+          key={n}
+          src={foto(voo, n + 1, true)}
+          alt={n + 1 === voo.capa ? `Vista aérea de ${voo.nome}` : ""}
+          loading="lazy"
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+            n + 1 === atual ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
+    </div>
+  );
+};
+
 /** Visualizador em tela cheia: fotos do projeto e, quando existe, o vídeo. */
 const Lightbox = ({ voo, onClose }: { voo: Voo; onClose: () => void }) => {
   const total = voo.fotos + (voo.video ? 1 : 0);
@@ -247,7 +297,7 @@ const VoosSection = () => {
           </div>
 
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
-            {lista.map((v) => (
+            {lista.map((v, indice) => (
               <button
                 key={v.slug}
                 onClick={() => setAberto(v)}
@@ -258,12 +308,7 @@ const VoosSection = () => {
                   {v.video ? (
                     <CapaVideo voo={v} />
                   ) : (
-                    <img
-                      src={foto(v, v.capa, true)}
-                      alt={`Vista aérea de ${v.nome}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
+                    <CapaSlides voo={v} indice={indice} />
                   )}
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
