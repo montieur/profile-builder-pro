@@ -15,7 +15,7 @@ const education = [
     degree: "Pós-Graduação Lato Sensu em Inteligência Artificial",
     institution: "FACUMINAS",
     type: "Pós-graduação Lato Sensu",
-    period: "Out 2024 – Abr 2026",
+    period: "Concluído em Mai 2026",
     current: false,
     disciplines: [
       "Deep Learning",
@@ -25,7 +25,7 @@ const education = [
     degree: "MBA em Gestão de Projetos",
     institution: "FACUMINAS",
     type: "MBA",
-    period: "Out 2024 – Abr 2026",
+    period: "Concluído em Mar 2026",
     current: false,
     disciplines: [
       "Gerenciamento de Riscos",
@@ -38,7 +38,7 @@ const education = [
     degree: "Pós-Graduação Lato Sensu em VANTs e Drones: Legislação, Planejamento e Aplicações",
     institution: "FACUMINAS",
     type: "Pós-graduação Lato Sensu",
-    period: "Out 2024 – Mar 2026",
+    period: "Concluído em Jul 2025",
     current: false,
     disciplines: [
       "Sensoriamento Remoto e VANTs",
@@ -57,7 +57,7 @@ const education = [
     degree: "Pós-Graduação Lato Sensu em Geomarketing e Inteligência de Mercado",
     institution: "FACUMINAS",
     type: "Pós-graduação Lato Sensu",
-    period: "Jul 2024 – Jan 2026",
+    period: "Concluído em Fev 2025",
     current: false,
     disciplines: [
       "Big Data e Gestão de Dados",
@@ -106,36 +106,6 @@ const certifications = [
     name: "Going Places with Spatial Analysis (MOOC)",
     institution: "Esri",
     year: "2023",
-  },
-  {
-    name: "ArcGIS Urban / Map Layer Basics / ArcGIS Online Basics",
-    institution: "Esri Academy",
-    year: "2022",
-  },
-  {
-    name: "ArcGIS Enterprise: Architecting Your Deployment / Workflow Manager",
-    institution: "Esri Academy",
-    year: "2022",
-  },
-  {
-    name: "Mapeamento Aéreo e Topografia com Drones",
-    institution: "Udemy",
-    year: "2021",
-  },
-  {
-    name: "Creating Optimized Routes Using ArcGIS Pro / GIS Basics / Telling Stories with GIS Maps",
-    institution: "Esri Academy",
-    year: "2020",
-  },
-  {
-    name: "Using GIS to Solve Problems / Getting Started with Spatial Analysis / ArcGIS Pro Basics",
-    institution: "Esri Academy",
-    year: "2019",
-  },
-  {
-    name: "Trilhas de Aprendizagem em Geotecnologias e em Topografia (20h cada)",
-    institution: "Instituto GEOeduc",
-    year: "2016–2017",
   },
 ];
 
