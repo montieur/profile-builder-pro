@@ -55,14 +55,18 @@ const SkillsSection = () => {
             <span className="gradient-text">Habilidades</span> Técnicas
           </h2>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-6">
             {skillCategories.map((category, categoryIndex) => (
               <motion.div
                 key={category.title}
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.4, delay: categoryIndex * 0.1 }}
-                className="card-glass"
+                className={`card-glass ${
+                  skillCategories.length % 3 === 2 && categoryIndex >= skillCategories.length - 2
+                    ? "lg:col-span-3"
+                    : "lg:col-span-2"
+                }`}
               >
                 <h3 className="text-lg font-semibold font-display mb-4 text-primary">
                   {category.title}
