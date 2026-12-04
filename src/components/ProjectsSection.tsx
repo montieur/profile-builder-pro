@@ -76,7 +76,6 @@ const projects: Project[] = [
     highlight: "Municípios fora da base são gerados sob demanda, pelo mesmo método.",
     tags: ["IBGE", "OpenStreetMap", "PWA", "Shapefile"],
     repo: "https://github.com/montieur/gis-comercial",
-    demo: "https://montieur.github.io/gis-comercial/",
   },
   {
     title: "Gestão 360 Workstation",
