@@ -1,0 +1,255 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView } from "framer-motion";
+import { ChevronLeft, ChevronRight, Clock, Plane, Play, X } from "lucide-react";
+import { formatarHoras, voos, type Drone, type Voo } from "@/data/voos";
+
+type Filtro = "Todos" | Drone;
+const filtros: Filtro[] = ["Todos", "Matrice 400", "Mavic 3E"];
+
+const foto = (v: Voo, n: number, miniatura = false) => `/voos/${v.slug}-${n}${miniatura ? "-t" : ""}.jpg`;
+const videoSrc = (v: Voo) => `/voos/${v.slug}.mp4`;
+
+const totalMinutos = voos.reduce((s, v) => s + v.minutos, 0);
+const minutosPorDrone = (d: Drone) => voos.filter((v) => v.drone === d).reduce((s, v) => s + v.minutos, 0);
+
+/** Visualizador em tela cheia: fotos do projeto e, quando existe, o vídeo. */
+const Lightbox = ({ voo, onClose }: { voo: Voo; onClose: () => void }) => {
+  const total = voo.fotos + (voo.video ? 1 : 0);
+  const [i, setI] = useState(voo.capa - 1);
+  const ehVideo = voo.video && i === voo.fotos;
+
+  const anterior = useCallback(() => setI((x) => (x - 1 + total) % total), [total]);
+  const proxima = useCallback(() => setI((x) => (x + 1) % total), [total]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft") anterior();
+      if (e.key === "ArrowRight") proxima();
+    };
+    document.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [anterior, proxima, onClose]);
+
+  return (
+    <motion.div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Voo em ${voo.nome}`}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      className="fixed inset-0 z-[60] flex flex-col bg-black/95 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div className="flex items-center justify-between gap-4 px-4 py-3 md:px-6" onClick={(e) => e.stopPropagation()}>
+        <div className="min-w-0">
+          <h3 className="truncate text-lg font-semibold font-display text-white">{voo.nome}</h3>
+          <p className="text-xs text-white/60">
+            {voo.drone} · {formatarHoras(voo.minutos)} de voo · {i + 1}/{total}
+          </p>
+        </div>
+        <button
+          onClick={onClose}
+          aria-label="Fechar"
+          className="rounded-full p-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+        >
+          <X size={24} />
+        </button>
+      </div>
+
+      <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 md:px-16">
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            anterior();
+          }}
+          aria-label="Anterior"
+          className="absolute left-2 z-10 rounded-full bg-black/50 p-2 text-white transition-colors hover:bg-primary md:left-4"
+        >
+          <ChevronLeft size={26} />
+        </button>
+
+        {ehVideo ? (
+          <video
+            key="video"
+            src={videoSrc(voo)}
+            poster={foto(voo, voo.capa)}
+            controls
+            autoPlay
+            muted
+            loop
+            playsInline
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-full max-w-full rounded-lg"
+          />
+        ) : (
+          <img
+            key={i}
+            src={foto(voo, i + 1)}
+            alt={`${voo.nome}: foto ${i + 1} de ${voo.fotos}`}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-full max-w-full rounded-lg object-contain"
+          />
+        )}
+
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            proxima();
+          }}
+          aria-label="Próxima"
+          className="absolute right-2 z-10 rounded-full bg-black/50 p-2 text-white transition-colors hover:bg-primary md:right-4"
+        >
+          <ChevronRight size={26} />
+        </button>
+      </div>
+
+      <div className="flex justify-center gap-2 overflow-x-auto px-4 py-3" onClick={(e) => e.stopPropagation()}>
+        {Array.from({ length: total }, (_, n) => (
+          <button
+            key={n}
+            onClick={() => setI(n)}
+            aria-label={voo.video && n === voo.fotos ? "Vídeo" : `Foto ${n + 1}`}
+            className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-md border-2 transition-all md:h-14 md:w-20 ${
+              n === i ? "border-primary opacity-100" : "border-transparent opacity-60 hover:opacity-100"
+            }`}
+          >
+            <img
+              src={foto(voo, voo.video && n === voo.fotos ? voo.capa : n + 1, true)}
+              alt=""
+              className="h-full w-full object-cover"
+            />
+            {voo.video && n === voo.fotos && (
+              <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-white">
+                <Play size={16} fill="currentColor" />
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+    </motion.div>
+  );
+};
+
+const VoosSection = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [filtro, setFiltro] = useState<Filtro>("Todos");
+  const [aberto, setAberto] = useState<Voo | null>(null);
+  const fechar = useCallback(() => setAberto(null), []);
+
+  const lista = useMemo(() => (filtro === "Todos" ? voos : voos.filter((v) => v.drone === filtro)), [filtro]);
+  const contagem = (f: Filtro) => (f === "Todos" ? voos.length : voos.filter((v) => v.drone === f).length);
+
+  return (
+    <section id="voos" className="relative">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
+
+      <div className="section-container relative" ref={ref}>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="section-title">
+            Experiência em <span className="gradient-text">Voo</span>
+          </h2>
+          <p className="text-muted-foreground max-w-2xl -mt-6 mb-10 leading-relaxed">
+            Mapeamento aerofotogramétrico com drones em projetos reais. Fotos e vídeos são dos próprios voos.
+          </p>
+
+          <div className="grid gap-4 md:grid-cols-3 mb-10">
+            <div className="card-glass text-center">
+              <Clock className="mx-auto mb-2 text-primary" size={22} />
+              <p className="text-4xl font-bold font-display gradient-text">{formatarHoras(totalMinutos)}</p>
+              <p className="text-sm text-muted-foreground mt-1">de voo de captura</p>
+            </div>
+            <div className="card-glass text-center">
+              <Plane className="mx-auto mb-2 text-primary" size={22} />
+              <p className="text-4xl font-bold font-display gradient-text">{voos.length}</p>
+              <p className="text-sm text-muted-foreground mt-1">projetos mapeados</p>
+            </div>
+            <div className="card-glass flex flex-col justify-center gap-4">
+              {(["Matrice 400", "Mavic 3E"] as Drone[]).map((d) => (
+                <div key={d}>
+                  <div className="mb-1.5 flex justify-between text-sm">
+                    <span className="font-medium">{d}</span>
+                    <span className="text-muted-foreground">{formatarHoras(minutosPorDrone(d))}</span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-secondary">
+                    <div
+                      className="h-full rounded-full bg-primary"
+                      style={{ width: `${(minutosPorDrone(d) / totalMinutos) * 100}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filtrar por aeronave">
+            {filtros.map((f) => (
+              <button
+                key={f}
+                onClick={() => setFiltro(f)}
+                aria-pressed={filtro === f}
+                className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+                  filtro === f
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"
+                }`}
+              >
+                {f} <span className="opacity-70">({contagem(f)})</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+            {lista.map((v) => (
+              <button
+                key={v.slug}
+                onClick={() => setAberto(v)}
+                aria-label={`Abrir fotos e vídeo de ${v.nome}`}
+                className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-card text-left transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-[0_0_30px_hsl(210_100%_50%/0.2)]"
+              >
+                <img
+                  src={foto(v, v.capa, true)}
+                  alt={`Vista aérea de ${v.nome}`}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+                {v.video && (
+                  <span className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-background/80 px-2 py-1 text-[11px] font-medium text-primary backdrop-blur border border-primary/30">
+                    <Play size={11} fill="currentColor" /> vídeo
+                  </span>
+                )}
+                <div className="absolute inset-x-0 bottom-0 p-3 md:p-4">
+                  <p className="font-display text-sm font-semibold text-white md:text-lg">{v.nome}</p>
+                  <p className="text-[11px] text-white/75 md:text-xs">
+                    {v.drone} · {formatarHoras(v.minutos)}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <p className="mt-6 text-xs text-muted-foreground">
+            Horas = tempo de captura registrado pelas imagens e sensores.
+          </p>
+        </motion.div>
+      </div>
+
+      <AnimatePresence>{aberto && <Lightbox key={aberto.slug} voo={aberto} onClose={fechar} />}</AnimatePresence>
+    </section>
+  );
+};
+
+export default VoosSection;
