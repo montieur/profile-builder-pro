@@ -1,43 +1,39 @@
+export interface Imagem360 {
+  slug: string;
+  n: number;
+}
+
 export interface Frente360 {
   slug: string;
   nome: string;
   /** Linhas de destaque exibidas sob o nome. */
   detalhes: string[];
-  /** Quando false, só há fotos de rua (sem panorâmica 360° completa). */
-  panoramas: boolean;
-  fotos: number;
+  imagens: Imagem360[];
 }
+
+const cinco = (slug: string): Imagem360[] => [1, 2, 3, 4, 5].map((n) => ({ slug, n }));
 
 export const frentes360: Frente360[] = [
   {
-    slug: "01-ipojuca-orla",
-    nome: "Ipojuca – Orla",
-    detalhes: ["24 gravações · 190 km percorridos", "41.788 panorâmicas refinadas (13.504 × 6.752 px)"],
-    panoramas: true,
-    fotos: 5,
+    slug: "ipojuca",
+    nome: "Ipojuca",
+    detalhes: [
+      "48 gravações · 428 km percorridos (Orla, Sede e Nossa Senhora do Ó)",
+      "93.288 panorâmicas refinadas (13.504 × 6.752 px)",
+    ],
+    imagens: [
+      ...cinco("01-ipojuca-orla"),
+      ...cinco("02-ipojuca-sede"),
+      ...cinco("03-ipojuca-nossa-senhora-do-o"),
+    ],
   },
-  {
-    slug: "02-ipojuca-sede",
-    nome: "Ipojuca – Sede",
-    detalhes: ["10 gravações · 81 km percorridos", "15.616 panorâmicas refinadas"],
-    panoramas: true,
-    fotos: 5,
-  },
-  {
-    slug: "03-ipojuca-nossa-senhora-do-o",
-    nome: "Ipojuca – Nossa Senhora do Ó",
-    detalhes: ["14 gravações · 157 km percorridos", "35.884 panorâmicas refinadas"],
-    panoramas: true,
-    fotos: 5,
-  },
-  { slug: "04-cuite", nome: "Cuité", detalhes: ["28,5 mil imagens 360° processadas"], panoramas: true, fotos: 5 },
-  { slug: "05-pitimbu", nome: "Pitimbu", detalhes: ["30,6 mil imagens 360° processadas"], panoramas: true, fotos: 5 },
+  { slug: "04-cuite", nome: "Cuité", detalhes: ["28,5 mil imagens 360° processadas"], imagens: cinco("04-cuite") },
+  { slug: "05-pitimbu", nome: "Pitimbu", detalhes: ["30,6 mil imagens 360° processadas"], imagens: cinco("05-pitimbu") },
   {
     slug: "07-maceio",
     nome: "Maceió",
     detalhes: ["+880 mil panorâmicas georreferenciadas · ~2.900 km de vias", "+430 gravações processadas"],
-    panoramas: true,
-    fotos: 5,
+    imagens: cinco("07-maceio"),
   },
 ];
 
@@ -54,5 +50,5 @@ export const resumo360 = [
   { valor: "93.288", rotulo: "panorâmicas refinadas em Ipojuca (13.504 × 6.752 px)" },
 ];
 
-export const caminho360 = (f: Frente360, n: number, tipo: "rua" | "pano" | "t" = "rua") =>
-  `/360/${f.slug}-${n}${tipo === "pano" ? "-pano" : tipo === "t" ? "-t" : ""}.jpg`;
+export const caminho360 = (i: Imagem360, tipo: "pano" | "t" = "pano") =>
+  `/360/${i.slug}-${i.n}${tipo === "pano" ? "-pano" : "-t"}.jpg`;
