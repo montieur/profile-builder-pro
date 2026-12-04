@@ -33,13 +33,6 @@ export const frentes360: Frente360[] = [
   { slug: "04-cuite", nome: "Cuité", detalhes: ["28,5 mil imagens 360° processadas"], panoramas: true, fotos: 5 },
   { slug: "05-pitimbu", nome: "Pitimbu", detalhes: ["30,6 mil imagens 360° processadas"], panoramas: true, fotos: 5 },
   {
-    slug: "06-cabedelo",
-    nome: "Cabedelo",
-    detalhes: ["2.220 imagens de rua selecionadas e organizadas por rota"],
-    panoramas: false,
-    fotos: 5,
-  },
-  {
     slug: "07-maceio",
     nome: "Maceió",
     detalhes: ["+880 mil panorâmicas georreferenciadas · ~2.900 km de vias", "+430 gravações · fluxo com publicação no Mapillary"],
