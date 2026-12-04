@@ -45,7 +45,6 @@ export const outrasFrentes = [
   { nome: "Vitória de Santo Antão", detalhe: "52 gravações · 51 h 15 · 597 km · 180 mil capturas" },
   { nome: "Riacho da Cruz", detalhe: "5 gravações · 2 h · 36 km · 15,7 mil capturas" },
   { nome: "Messias Targino", detalhe: "4 gravações · 1 h 13 · 26 km · 7,8 mil capturas" },
-  { nome: "João Pessoa (amostra)", detalhe: "1 gravação · 29 min · 9 km · 2,6 mil capturas" },
 ];
 
 export const resumo360 = [
