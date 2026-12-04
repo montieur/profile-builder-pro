@@ -15,7 +15,7 @@ const education = [
     degree: "Pós-Graduação Lato Sensu em Inteligência Artificial",
     institution: "FACUMINAS",
     type: "Pós-graduação Lato Sensu",
-    period: "Out 2024 – Abr 2026",
+    period: "Concluído em Mai 2026",
     current: false,
     disciplines: [
       "Deep Learning",
@@ -25,7 +25,7 @@ const education = [
     degree: "MBA em Gestão de Projetos",
     institution: "FACUMINAS",
     type: "MBA",
-    period: "Out 2024 – Abr 2026",
+    period: "Concluído em Mar 2026",
     current: false,
     disciplines: [
       "Gerenciamento de Riscos",
@@ -38,7 +38,7 @@ const education = [
     degree: "Pós-Graduação Lato Sensu em VANTs e Drones: Legislação, Planejamento e Aplicações",
     institution: "FACUMINAS",
     type: "Pós-graduação Lato Sensu",
-    period: "Out 2024 – Mar 2026",
+    period: "Concluído em Jul 2025",
     current: false,
     disciplines: [
       "Sensoriamento Remoto e VANTs",
@@ -47,10 +47,17 @@ const education = [
     ],
   },
   {
+    degree: "Pós-Graduação Lato Sensu em Docência em Ciência e Tecnologia da Informação",
+    institution: "FACUMINAS",
+    type: "Pós-graduação Lato Sensu",
+    period: "Concluído em Abr 2026",
+    current: false,
+  },
+  {
     degree: "Pós-Graduação Lato Sensu em Geomarketing e Inteligência de Mercado",
     institution: "FACUMINAS",
     type: "Pós-graduação Lato Sensu",
-    period: "Jul 2024 – Jan 2026",
+    period: "Concluído em Fev 2025",
     current: false,
     disciplines: [
       "Big Data e Gestão de Dados",
@@ -63,10 +70,22 @@ const education = [
 
 const certifications = [
   {
+    name: "Avaliação Teórica – Piloto de Drone",
+    institution: "ANAC (Agência Nacional de Aviação Civil)",
+    year: "2026",
+    highlight: "Aprovado no Centro de Treinamento da ANAC",
+  },
+  {
     name: "CORPAS – Operações com Drones (30h)",
     institution: "ENAP (Escola Nacional de Administração Pública)",
     year: "2025",
     highlight: "Nota final: 100",
+  },
+  {
+    name: "Processamento de Imagens de Drone no Agisoft Metashape (4h)",
+    institution: "Curso ministrado por mim · ortofotos e MDT/MDS",
+    year: "2025",
+    highlight: "Ministrante",
   },
   {
     name: "Spatial Data Science: The New Frontier in Analytics (MOOC)",
@@ -87,21 +106,6 @@ const certifications = [
     name: "Going Places with Spatial Analysis (MOOC)",
     institution: "Esri",
     year: "2023",
-  },
-  {
-    name: "ArcGIS Urban / Map Layer Basics / ArcGIS Online Basics",
-    institution: "Esri Academy",
-    year: "2022",
-  },
-  {
-    name: "ArcGIS Enterprise: Architecting Your Deployment / Workflow Manager",
-    institution: "Esri Academy",
-    year: "2022",
-  },
-  {
-    name: "Mapeamento Aéreo e Topografia com Drones",
-    institution: "Udemy",
-    year: "2021",
   },
 ];
 

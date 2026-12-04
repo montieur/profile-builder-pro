@@ -59,11 +59,6 @@ const events = [
   { name: "Water Summit 2023 – Location Intelligence para a Universalização do Saneamento", location: "João Pessoa/PB", year: "2023" },
   { name: "I GEOSAB – Geotecnologias no Estudo da Cobertura Vegetal e Recursos Hídricos", location: "Campina Grande/PB", year: "2022" },
   { name: "Utilização de Drones no Auxílio ao Dimensionamento de Drenagem", location: "João Pessoa/PB", year: "2019" },
-  { name: "XVIII Simpósio Brasileiro de Sensoriamento Remoto", location: "Santos/SP", year: "2017" },
-  { name: "XVII Simpósio Internacional SELPER", location: "Natal/RN", year: "2016" },
-  { name: "XXVI Congresso Brasileiro de Cartografia e V Congresso Brasileiro de Geoprocessamento", location: "Gramado/RS", year: "2015" },
-  { name: "X Semana de Ciência e Tecnologia do IFPB", location: "João Pessoa/PB", year: "2015" },
-  { name: "X Jornada de Educação em Sensoriamento Remoto no Âmbito do Mercosul", location: "João Pessoa/PB", year: "2015" },
 ];
 
 const PublicationsSection = () => {
