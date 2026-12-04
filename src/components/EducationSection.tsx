@@ -19,7 +19,6 @@ const education = [
     current: false,
     disciplines: [
       "Deep Learning",
-      "Classificação e Predição",
     ],
   },
   {
