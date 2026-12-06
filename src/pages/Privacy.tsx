@@ -7,7 +7,7 @@ const Privacy = () => {
     document.title = "Política de Privacidade | Jordy Monteiro";
     window.scrollTo(0, 0);
     return () => {
-      document.title = "Jordy Monteiro | Geoprocessamento & Drones";
+      document.title = "Jordy Monteiro | Geoprocessamento, Drones, LiDAR & 360°";
     };
   }, []);
 
