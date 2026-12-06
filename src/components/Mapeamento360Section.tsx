@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { Camera, Move, Route } from "lucide-react";
-import { caminho360, frentes360, outrasFrentes, resumo360 } from "@/data/mapeamento360";
+import { Move } from "lucide-react";
+import { caminho360, frentes360, resumo360 } from "@/data/mapeamento360";
 
 /** Panorâmica 360° arrastável: a imagem cobre a volta completa, então rola em laço. */
 const Panorama = ({ src, alt }: { src: string; alt: string }) => {
@@ -118,7 +118,7 @@ const Mapeamento360Section = () => {
             com posição e orientação registradas em cada imagem.
           </p>
 
-          <div className="grid grid-cols-2 gap-4 mb-10 lg:grid-cols-4">
+          <div className="grid gap-4 mb-10 sm:grid-cols-3">
             {resumo360.map((r) => (
               <div key={r.valor} className="card-glass text-center">
                 <p className="text-2xl font-bold font-display gradient-text md:text-3xl">{r.valor}</p>
@@ -144,16 +144,7 @@ const Mapeamento360Section = () => {
             ))}
           </div>
 
-          <div className="mb-4">
-            <h3 className="font-display text-xl font-semibold">{frente.nome}</h3>
-            <ul className="mt-1 space-y-0.5 text-sm text-muted-foreground">
-              {frente.detalhes.map((d) => (
-                <li key={d} className="flex items-center gap-2">
-                  <Route size={13} className="shrink-0 text-primary" /> {d}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <h3 className="mb-4 font-display text-xl font-semibold">{frente.nome}</h3>
 
           <Panorama
             src={caminho360(frente.imagens[foto])}
@@ -176,19 +167,6 @@ const Mapeamento360Section = () => {
             ))}
           </div>
 
-          <div className="mt-10">
-            <h3 className="mb-3 flex items-center gap-2 font-display text-lg font-semibold">
-              <Camera size={18} className="text-primary" /> Outras frentes de captura
-            </h3>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {outrasFrentes.map((o) => (
-                <div key={o.nome} className="card-glass !p-4">
-                  <p className="font-medium">{o.nome}</p>
-                  <p className="text-sm text-muted-foreground">{o.detalhe}</p>
-                </div>
-              ))}
-            </div>
-          </div>
         </motion.div>
       </div>
     </section>

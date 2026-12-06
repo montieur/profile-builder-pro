@@ -31,9 +31,9 @@ export const projetosLidar: ProjetoLidar[] = [
     slug: "camaragibe",
     nome: "Camaragibe",
     area: "55,50 km²",
-    detalhes: ["1,56 bilhão de pontos (≈ 28 pts/m²)", "120 m AGL · sobreposição 60% / 60%"],
+    detalhes: ["120 m AGL · sobreposição 60% / 60%"],
     imagens: [
-      img("camaragibe-1", "Recorte de 240 × 240 m · nuvem em cores reais (~1,2 milhão de pontos)"),
+      img("camaragibe-1", "Recorte de 240 × 240 m · nuvem em cores reais"),
       img("camaragibe-2", "Mesmo recorte · nuvem classificada em 3D"),
       img("camaragibe-3", "Mesmo recorte · classificada, vista de topo"),
       img("camaragibe-4", "Classe solo (11% dos pontos)"),
@@ -63,8 +63,7 @@ export const projetosLidar: ProjetoLidar[] = [
 export const resumoLidar = [
   { valor: "149,8 km²", rotulo: "perfilados com LiDAR" },
   { valor: "3", rotulo: "municípios: Ipojuca, Camaragibe e Vitória de Santo Antão" },
-  { valor: "1,56 bi", rotulo: "de pontos só em Camaragibe (≈ 28 pts/m²)" },
-  { valor: "LAZ 1.4", rotulo: "nuvem classificada no padrão ASPRS" },
+  { valor: "MDT · MDS", rotulo: "e curvas de nível derivados da nuvem de pontos" },
 ];
 
 export const caminhoLidar = (i: ImagemLidar, miniatura = false) => `/lidar/${i.arquivo}${miniatura ? "-t" : ""}.jpg`;

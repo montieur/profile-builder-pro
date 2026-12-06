@@ -29,12 +29,11 @@ const LidarSection = () => {
             LiDAR <span className="gradient-text">Aerotransportado</span>
           </h2>
           <p className="text-muted-foreground max-w-3xl -mt-6 mb-10 leading-relaxed">
-            Perfilamento a laser com DJI Matrice 400 e Zenmuse L3, posicionamento direto por RTK em rede (NTRIP).
-            Nuvem classificada no padrão ASPRS (solo, vegetação e edificações), processada no DJI Terra e entregue em
-            LAZ 1.4, com MDT, MDS e curvas de nível derivados.
+            Perfilamento a laser com DJI Matrice 400 e Zenmuse L3, com posicionamento direto por RTK em rede (NTRIP).
+            A nuvem de pontos classificada gera MDT, MDS e curvas de nível para cada projeto.
           </p>
 
-          <div className="grid grid-cols-2 gap-4 mb-10 lg:grid-cols-4">
+          <div className="grid gap-4 mb-10 sm:grid-cols-3">
             {resumoLidar.map((r) => (
               <div key={r.valor} className="card-glass text-center">
                 <p className="text-2xl font-bold font-display gradient-text md:text-3xl">{r.valor}</p>
