@@ -48,7 +48,7 @@ const AboutSection = () => {
                   Atuo com planejamento e pilotagem de drones para captura de imagens 
                   aéreas, aerofotogrametria, cartografia digital, produção de mapas 
                   temáticos e modelagem geográfica. Acumulo 154h41 de voo de captura com
-                  Matrice 400 e Mavic 3 Enterprise em 18 projetos de mapeamento.
+                  Matrice 400 e Mavic 3 Enterprise em 18 projetos de mapeamento. Também realizo perfilamento LiDAR: ~149,8 km² em três municípios.
                 </p>
                 <p>
                   Desenvolvo ferramentas em Python e PyQGIS para automatizar fluxos de

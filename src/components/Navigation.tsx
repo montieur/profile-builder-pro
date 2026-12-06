@@ -7,6 +7,7 @@ const navItems = [
   { label: "Sobre", href: "#sobre" },
   { label: "Experiência", href: "#experiencia" },
   { label: "Voos", href: "#voos" },
+  { label: "LiDAR", href: "#lidar" },
   { label: "360°", href: "#mapeamento-360" },
   { label: "Projetos", href: "#projetos" },
   { label: "Formação", href: "#formacao" },
