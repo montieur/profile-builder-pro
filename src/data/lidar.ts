@@ -56,7 +56,6 @@ export const projetosLidar: ProjetoLidar[] = [
       img("vitoria-1", "Nuvem classificada em 3D"),
       img("vitoria-2", "Nuvem classificada em 3D (detalhe)"),
       img("vitoria-3", "Nuvem sobre ortomosaico"),
-      img("vitoria-4", "Nuvem no DJI Terra"),
     ],
   },
 ];
