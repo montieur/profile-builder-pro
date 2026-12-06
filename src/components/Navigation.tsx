@@ -66,6 +66,8 @@ const Navigation = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={isMobileMenuOpen}
               className="md:hidden p-2 text-foreground"
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
