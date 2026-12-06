@@ -6,8 +6,6 @@ export interface Imagem360 {
 export interface Frente360 {
   slug: string;
   nome: string;
-  /** Linhas de destaque exibidas sob o nome. */
-  detalhes: string[];
   imagens: Imagem360[];
 }
 
@@ -17,37 +15,25 @@ export const frentes360: Frente360[] = [
   {
     slug: "ipojuca",
     nome: "Ipojuca",
-    detalhes: [
-      "428 km percorridos (Orla, Sede e Nossa Senhora do Ó)",
-      "93.288 panorâmicas refinadas (13.504 × 6.752 px)",
-    ],
     imagens: [
       ...cinco("01-ipojuca-orla"),
       ...cinco("02-ipojuca-sede"),
       ...cinco("03-ipojuca-nossa-senhora-do-o"),
     ],
   },
-  { slug: "04-cuite", nome: "Cuité", detalhes: ["28,5 mil imagens 360° processadas"], imagens: cinco("04-cuite") },
-  { slug: "05-pitimbu", nome: "Pitimbu", detalhes: ["30,6 mil imagens 360° processadas"], imagens: cinco("05-pitimbu") },
+  { slug: "04-cuite", nome: "Cuité", imagens: cinco("04-cuite") },
+  { slug: "05-pitimbu", nome: "Pitimbu", imagens: cinco("05-pitimbu") },
   {
     slug: "07-maceio",
     nome: "Maceió",
-    detalhes: ["~2.900 km de vias mapeadas", "+880 mil panorâmicas georreferenciadas"],
     imagens: cinco("07-maceio"),
   },
 ];
 
-export const outrasFrentes = [
-  { nome: "Vitória de Santo Antão", detalhe: "597 km · 180 mil capturas" },
-  { nome: "Riacho da Cruz", detalhe: "36 km · 15,7 mil capturas" },
-  { nome: "Messias Targino", detalhe: "26 km · 7,8 mil capturas" },
-];
-
 export const resumo360 = [
   { valor: "~3.970 km", rotulo: "de vias percorridas" },
-  { valor: "~2.900 km", rotulo: "só em Maceió; ~1.100 km nas demais cidades" },
   { valor: "~1,28 mi", rotulo: "de imagens 360° (capturas e panorâmicas)" },
-  { valor: "93.288", rotulo: "panorâmicas refinadas em Ipojuca (13.504 × 6.752 px)" },
+  { valor: "X Y Z · R P Y", rotulo: "posição e orientação registradas em cada panorâmica" },
 ];
 
 export const caminho360 = (i: Imagem360, tipo: "pano" | "t" = "pano") =>
