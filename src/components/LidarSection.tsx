@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { Layers, ShieldCheck } from "lucide-react";
+import { Layers } from "lucide-react";
 import { caminhoLidar, projetosLidar, resumoLidar } from "@/data/lidar";
 
 const LidarSection = () => {
@@ -70,9 +70,6 @@ const LidarSection = () => {
                   <Layers size={13} className="shrink-0 text-primary" /> {d}
                 </li>
               ))}
-              <li className="flex items-center gap-2">
-                <ShieldCheck size={13} className="shrink-0 text-primary" /> {projeto.verificacao}
-              </li>
             </ul>
           </div>
 

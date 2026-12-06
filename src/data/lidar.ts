@@ -9,8 +9,6 @@ export interface ProjetoLidar {
   area: string;
   /** Linhas de destaque exibidas sob o nome. */
   detalhes: string[];
-  /** Controle de qualidade informado no relatório de entrega. */
-  verificacao: string;
   imagens: ImagemLidar[];
 }
 
@@ -22,7 +20,6 @@ export const projetosLidar: ProjetoLidar[] = [
     nome: "Ipojuca",
     area: "47,24 km²",
     detalhes: ["47 conjuntos / 50 faixas de voo", "120 m AGL · sobreposição 70% / 70%"],
-    verificacao: "RMSE vertical de 15,5 cm em 11 pontos de checagem RTK",
     imagens: [
       img("ipojuca-1", "Nuvem de pontos em cores reais"),
       img("ipojuca-2", "Nuvem classificada em 3D"),
@@ -35,7 +32,6 @@ export const projetosLidar: ProjetoLidar[] = [
     nome: "Camaragibe",
     area: "55,50 km²",
     detalhes: ["1,56 bilhão de pontos (≈ 28 pts/m²)", "120 m AGL · sobreposição 60% / 60%"],
-    verificacao: "RMSE planimétrico de 10,9 cm em 31 pontos de checagem GNSS",
     imagens: [
       img("camaragibe-1", "Recorte de 240 × 240 m · nuvem em cores reais (~1,2 milhão de pontos)"),
       img("camaragibe-2", "Mesmo recorte · nuvem classificada em 3D"),
@@ -56,7 +52,6 @@ export const projetosLidar: ProjetoLidar[] = [
     nome: "Vitória de Santo Antão",
     area: "47,10 km²",
     detalhes: ["8 missões independentes", "≈ 90 a 165 m AGL · sobreposição 80% / 60%"],
-    verificacao: "100% de solução RTK fixa · nominal de 3 cm vertical e 4 cm horizontal a 120 m",
     imagens: [
       img("vitoria-1", "Nuvem classificada em 3D"),
       img("vitoria-2", "Nuvem classificada em 3D (detalhe)"),
