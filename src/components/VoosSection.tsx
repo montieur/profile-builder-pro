@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
-import { ChevronLeft, ChevronRight, Clock, Plane, Play, X } from "lucide-react";
-import { formatarHoras, voos, type Drone, type Voo } from "@/data/voos";
+import { ChevronLeft, ChevronRight, Clock, Plane, Play, Ruler, X } from "lucide-react";
+import { formatarArea, formatarHoras, totalArea, totalMinutos, voos, type Drone, type Voo } from "@/data/voos";
 
 type Filtro = "Todos" | Drone;
 const filtros: Filtro[] = ["Todos", "Matrice 400", "Mavic 3E"];
@@ -9,7 +9,6 @@ const filtros: Filtro[] = ["Todos", "Matrice 400", "Mavic 3E"];
 const foto = (v: Voo, n: number, miniatura = false) => `/voos/${v.slug}-${n}${miniatura ? "-t" : ""}.jpg`;
 const videoSrc = (v: Voo) => `/voos/${v.slug}.mp4`;
 
-const totalMinutos = voos.reduce((s, v) => s + v.minutos, 0);
 const minutosPorDrone = (d: Drone) => voos.filter((v) => v.drone === d).reduce((s, v) => s + v.minutos, 0);
 
 /** Capa em vídeo: toca em loop, mudo, só enquanto está visível (e respeita "reduzir movimento"). */
@@ -137,7 +136,7 @@ const Lightbox = ({ voo, onClose }: { voo: Voo; onClose: () => void }) => {
         <div className="min-w-0">
           <h3 className="truncate text-lg font-semibold font-display text-white">{voo.nome}</h3>
           <p className="text-xs text-white/60">
-            {voo.drone} · {formatarHoras(voo.minutos)} de voo · {i + 1}/{total}
+            {voo.drone} · {formatarHoras(voo.minutos)} de voo · {formatarArea(voo)} · {i + 1}/{total}
           </p>
         </div>
         <button
@@ -250,11 +249,18 @@ const VoosSection = () => {
             Mapeamento aerofotogramétrico com drones em projetos reais. Fotos e vídeos são dos próprios voos.
           </p>
 
-          <div className="grid gap-4 md:grid-cols-3 mb-10">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-10">
             <div className="card-glass text-center">
               <Clock className="mx-auto mb-2 text-primary" size={22} />
               <p className="text-4xl font-bold font-display gradient-text">{formatarHoras(totalMinutos)}</p>
               <p className="text-sm text-muted-foreground mt-1">de voo de captura</p>
+            </div>
+            <div className="card-glass text-center">
+              <Ruler className="mx-auto mb-2 text-primary" size={22} />
+              <p className="text-4xl font-bold font-display gradient-text">
+                {"≈ " + Math.round(totalArea).toLocaleString("pt-BR")} km²
+              </p>
+              <p className="text-sm text-muted-foreground mt-1">de área voada</p>
             </div>
             <div className="card-glass text-center">
               <Plane className="mx-auto mb-2 text-primary" size={22} />
@@ -320,7 +326,7 @@ const VoosSection = () => {
                 <div className="absolute inset-x-0 bottom-0 p-3 md:p-4">
                   <p className="font-display text-sm font-semibold text-white md:text-lg">{v.nome}</p>
                   <p className="text-[11px] text-white/75 md:text-xs">
-                    {v.drone} · {formatarHoras(v.minutos)}
+                    {v.drone} · {formatarHoras(v.minutos)} · {formatarArea(v)}
                   </p>
                 </div>
               </button>
@@ -328,7 +334,7 @@ const VoosSection = () => {
           </div>
 
           <p className="mt-6 text-xs text-muted-foreground">
-            Horas = tempo de captura registrado pelas imagens e sensores.
+            Horas = tempo de captura registrado pelas imagens e sensores. Áreas voadas aproximadas, exceto onde indicado sem "≈".
           </p>
         </motion.div>
       </div>
