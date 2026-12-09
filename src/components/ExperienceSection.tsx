@@ -11,7 +11,7 @@ const experiences = [
     period: "Abril de 2025 – Atual",
     type: "Tempo integral",
     current: true,
-    description: "Atividades em SIG, SIG Web, aerofotogrametria, topografia e Plataforma ESRI. Planejamento e pilotagem de drones para captura de imagens aéreas. Processamento de imagens utilizando Metashape e Drone2Map. Responsável pelo desenvolvimento e implementação de soluções de imageamento terrestre em 360°, integradas a sistemas geográficos.",
+    description: "Atividades em SIG, SIG Web, aerofotogrametria, topografia e Plataforma ESRI. Planejamento e pilotagem de drones para captura de imagens aéreas. Processamento de imagens utilizando Metashape e Drone2Map. Perfilamento LiDAR aerotransportado, com geração de MDT, MDS e curvas de nível. Responsável pelo desenvolvimento e implementação de soluções de mapeamento terrestre 360° com panorâmicas georreferenciadas, integradas a sistemas geográficos.",
   },
   {
     title: "Auxiliar de Processamento de Dados",

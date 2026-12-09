@@ -3,6 +3,8 @@ import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ChevronLeft, ChevronRight, Clock, Plane, Play, Ruler, X } from "lucide-react";
 import { formatarArea, formatarHoras, totalArea, totalMinutos, voos, type Drone, type Voo } from "@/data/voos";
 
+const LIMITE_MOBILE = 6;
+
 type Filtro = "Todos" | Drone;
 const filtros: Filtro[] = ["Todos", "Matrice 400", "Mavic 3E"];
 
@@ -225,6 +227,7 @@ const Lightbox = ({ voo, onClose }: { voo: Voo; onClose: () => void }) => {
 const VoosSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [verTodos, setVerTodos] = useState(false);
   const [filtro, setFiltro] = useState<Filtro>("Todos");
   const [aberto, setAberto] = useState<Voo | null>(null);
   const fechar = useCallback(() => setAberto(null), []);
@@ -308,7 +311,7 @@ const VoosSection = () => {
                 key={v.slug}
                 onClick={() => setAberto(v)}
                 aria-label={`Abrir fotos e vídeo de ${v.nome}`}
-                className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-card text-left transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-[0_0_30px_hsl(210_100%_50%/0.2)]"
+                className={`${!verTodos && indice >= LIMITE_MOBILE ? "hidden md:block" : ""} group relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-card text-left transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-[0_0_30px_hsl(210_100%_50%/0.2)]`}
               >
                 <div className="h-full w-full transition-transform duration-500 group-hover:scale-110">
                   {v.video ? (
@@ -332,6 +335,16 @@ const VoosSection = () => {
               </button>
             ))}
           </div>
+
+          {lista.length > LIMITE_MOBILE && (
+            <button
+              onClick={() => setVerTodos((v) => !v)}
+              aria-expanded={verTodos}
+              className="mt-5 w-full rounded-full border border-border py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground md:hidden"
+            >
+              {verTodos ? "Ver menos" : `Ver todos os ${lista.length} projetos`}
+            </button>
+          )}
 
           <p className="mt-6 text-xs text-muted-foreground">
             Horas = tempo de captura registrado pelas imagens e sensores. Áreas voadas aproximadas, exceto onde indicado sem "≈".

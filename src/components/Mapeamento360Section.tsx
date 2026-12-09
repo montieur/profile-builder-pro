@@ -90,11 +90,14 @@ const Panorama = ({ src, alt }: { src: string; alt: string }) => {
   );
 };
 
+const LIMITE_MOBILE = 5;
+
 const Mapeamento360Section = () => {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [indiceFrente, setIndiceFrente] = useState(0);
   const [foto, setFoto] = useState(0);
+  const [verTodas, setVerTodas] = useState(false);
   const frente = frentes360[indiceFrente];
 
   const escolherFrente = (i: number) => {
@@ -158,7 +161,7 @@ const Mapeamento360Section = () => {
                 onClick={() => setFoto(i)}
                 aria-label={`${frente.nome} – panorâmica ${i + 1}`}
                 aria-pressed={i === foto}
-                className={`relative aspect-[16/10] overflow-hidden rounded-lg border-2 transition-all ${
+                className={`${!verTodas && i >= LIMITE_MOBILE && i !== foto ? "hidden md:block" : ""} relative aspect-[16/10] overflow-hidden rounded-lg border-2 transition-all ${
                   i === foto ? "border-primary" : "border-transparent opacity-70 hover:opacity-100"
                 }`}
               >
@@ -167,6 +170,15 @@ const Mapeamento360Section = () => {
             ))}
           </div>
 
+          {frente.imagens.length > LIMITE_MOBILE && (
+            <button
+              onClick={() => setVerTodas((v) => !v)}
+              aria-expanded={verTodas}
+              className="mt-3 w-full rounded-full border border-border py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground md:hidden"
+            >
+              {verTodas ? "Ver menos panorâmicas" : `Ver todas as ${frente.imagens.length} panorâmicas`}
+            </button>
+          )}
         </motion.div>
       </div>
     </section>
