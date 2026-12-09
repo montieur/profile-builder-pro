@@ -3,11 +3,14 @@ import { motion, useInView } from "framer-motion";
 import { Layers } from "lucide-react";
 import { caminhoLidar, projetosLidar, resumoLidar } from "@/data/lidar";
 
+const LIMITE_MOBILE = 4;
+
 const LidarSection = () => {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [indice, setIndice] = useState(0);
   const [foto, setFoto] = useState(0);
+  const [verTodas, setVerTodas] = useState(false);
   const projeto = projetosLidar[indice];
   const atual = projeto.imagens[foto];
 
@@ -91,7 +94,7 @@ const LidarSection = () => {
                 onClick={() => setFoto(i)}
                 aria-label={`${projeto.nome} – ${im.legenda}`}
                 aria-pressed={i === foto}
-                className={`aspect-square overflow-hidden rounded-lg border-2 bg-black/40 transition-all ${
+                className={`${!verTodas && i >= LIMITE_MOBILE && i !== foto ? "hidden sm:block" : ""} aspect-square overflow-hidden rounded-lg border-2 bg-black/40 transition-all ${
                   i === foto ? "border-primary" : "border-transparent opacity-70 hover:opacity-100"
                 }`}
               >
@@ -99,6 +102,15 @@ const LidarSection = () => {
               </button>
             ))}
           </div>
+          {projeto.imagens.length > LIMITE_MOBILE && (
+            <button
+              onClick={() => setVerTodas((v) => !v)}
+              aria-expanded={verTodas}
+              className="mt-3 w-full rounded-full border border-border py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground sm:hidden"
+            >
+              {verTodas ? "Ver menos imagens" : `Ver todas as ${projeto.imagens.length} imagens`}
+            </button>
+          )}
         </motion.div>
       </div>
     </section>
