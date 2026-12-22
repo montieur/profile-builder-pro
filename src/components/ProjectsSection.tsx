@@ -83,7 +83,7 @@ const projects: Project[] = [
     subtitle: "Plugin PyQGIS para auditoria de imagens 360°",
     image: gestao360,
     description:
-      "Painel integrado ao QGIS para calcular a quilometragem líquida mapeada, controlar o progresso por grids de 250 m² persistentes em GeoPackage (check/uncheck), validar geometria e CRS antes de processar e remover redundâncias em lote.",
+      "Painel integrado ao QGIS para calcular a quilometragem líquida mapeada, controlar o progresso por grids de 250 × 250 m persistentes em GeoPackage (check/uncheck), validar geometria e CRS antes de processar e remover redundâncias em lote.",
     highlight: "Automação do controle de qualidade de coletas 360° direto no QGIS.",
     tags: ["PyQGIS", "Python", "GeoPackage", "QGIS"],
     repo: "https://github.com/montieur/QGIS-Gestao360",

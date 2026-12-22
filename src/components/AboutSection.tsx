@@ -3,6 +3,7 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Map, Plane, Database, Globe } from "lucide-react";
 import { formatarHoras, totalArea, totalMinutos, voos } from "@/data/voos";
+import { resumoLidar } from "@/data/lidar";
 
 const highlights = [
   { icon: Map, label: "Geoprocessamento" },
@@ -33,33 +34,22 @@ const AboutSection = () => {
             <div className="md:col-span-2">
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  Sou Analista em Geoprocessamento com mais de 10 anos de experiência 
-                  na área de geociências, atuando em projetos de mapeamento, análise 
-                  espacial e soluções territoriais. Possuo formação em Tecnologia em 
-                  Geoprocessamento pelo IFPB e especializações em Geomarketing, 
-                  Drones/VANTs e Gestão de Projetos.
+                  Sou Analista em Geoprocessamento, formado em Tecnologia em
+                  Geoprocessamento pelo IFPB, com mais de 10 anos na área e
+                  especializações em Drones/VANTs, Inteligência Artificial e Gestão de
+                  Projetos.
                 </p>
                 <p>
-                  Tenho forte experiência em processamento digital de imagens aéreas 
-                  utilizando softwares como Metashape e Drone2Map, além de proficiência 
-                  na plataforma ESRI (ArcGIS, ArcGIS Pro, ArcGIS Online) e QGIS para 
-                  análise e manipulação de dados geoespaciais.
+                  Planejo e piloto voos com Matrice 400 e Mavic 3 Enterprise e processo os
+                  dados em Metashape, Drone2Map e na plataforma ESRI ou no QGIS. São{" "}
+                  {formatarHoras(totalMinutos)} de voo de captura em {voos.length} projetos,
+                  cerca de {Math.round(totalArea).toLocaleString("pt-BR")} km², dos quais{" "}
+                  {resumoLidar[0].valor} também com perfilamento LiDAR.
                 </p>
                 <p>
-                  Atuo com planejamento e pilotagem de drones para captura de imagens 
-                  aéreas, aerofotogrametria, cartografia digital, produção de mapas 
-                  temáticos e modelagem geográfica. Acumulo {formatarHoras(totalMinutos)} de voo de captura com
-                  Matrice 400 e Mavic 3 Enterprise em {voos.length} projetos, cobrindo cerca de {Math.round(totalArea).toLocaleString("pt-BR")} km². Também realizo perfilamento LiDAR: ~149,8 km² em três municípios.
-                </p>
-                <p>
-                  Desenvolvo ferramentas em Python e PyQGIS para automatizar fluxos de
-                  geoprocessamento em escala, do processamento de fotos de drone e LiDAR
-                  à auditoria de imagens 360°, com projetos publicados no GitHub.
-                </p>
-                <p className="text-foreground font-medium">
-                  Minha missão é transformar dados geoespaciais em inteligência 
-                  territorial, apoiando a tomada de decisão com precisão e inovação 
-                  tecnológica.
+                  Desenvolvo ferramentas em Python e PyQGIS para automatizar esse trabalho
+                  em escala, do processamento de fotos de drone e LiDAR à auditoria de
+                  imagens 360°. Parte delas está publicada no GitHub.
                 </p>
               </div>
             </div>
