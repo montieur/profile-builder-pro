@@ -3,6 +3,7 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Briefcase, MapPin, Calendar } from "lucide-react";
 import { resumoLidar } from "@/data/lidar";
+import { resumo360 } from "@/data/mapeamento360";
 
 const experiences = [
   {
@@ -15,7 +16,7 @@ const experiences = [
     description: "Levantamentos com drone, LiDAR e mapeamento 360°, do planejamento à entrega em SIG e SIG Web.",
     itens: [
       `Perfilamento LiDAR aerotransportado de ${resumoLidar[0].valor} em três municípios, com geração de MDT, MDS e curvas de nível.`,
-      "Desenvolvimento e implementação da solução de mapeamento terrestre 360°, com panorâmicas georreferenciadas integradas a sistemas geográficos.",
+      `Desenvolvimento e implementação da solução de mapeamento terrestre 360°, com ${resumo360[0].valor} de vias percorridas e panorâmicas georreferenciadas integradas a sistemas geográficos.`,
       "Planejamento e pilotagem de drones, com processamento em Metashape e Drone2Map.",
       "Atividades em SIG, topografia e Plataforma ESRI.",
     ],
@@ -39,11 +40,11 @@ const experiences = [
     description: "Apoio em SIG, aerofotogrametria e topografia, com uso da Plataforma ESRI.",
   },
   {
-    title: "Analista em Geoprocessamento",
+    title: "Analista em Geoprocessamento (Estágio)",
     company: "Premier Consultoria",
     location: "João Pessoa, Paraíba",
     period: "Abril de 2018 – Agosto de 2018",
-    type: "Tempo integral",
+    type: "Estágio",
     current: false,
     description: "Mapas de rotas escolares rurais de Pernambuco e composição de custo por município.",
   },
@@ -52,7 +53,7 @@ const experiences = [
     company: "AeroRobot",
     location: "João Pessoa, Paraíba",
     period: "Outubro de 2014 – Agosto de 2018",
-    type: "Tempo integral",
+    type: "Freelancer",
     current: false,
     description: "Instrução no software PhotoScan/Metashape e processamento de imagens aerofotogramétricas de drone.",
   },
