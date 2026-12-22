@@ -32,7 +32,7 @@ export const frentes360: Frente360[] = [
 
 export const resumo360 = [
   { valor: "~3.970 km", rotulo: "de vias percorridas" },
-  { valor: "~1,28 mi", rotulo: "de imagens 360° (capturas e panorâmicas)" },
+  { valor: "~1,28 milhão", rotulo: "de imagens 360° (capturas e panorâmicas)" },
   { valor: "X Y Z · R P Y", rotulo: "posição e orientação registradas em cada panorâmica" },
 ];
 

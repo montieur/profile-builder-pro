@@ -1,6 +1,17 @@
 import { motion } from "framer-motion";
-import { Linkedin, Mail, MessageCircle } from "lucide-react";
+import { FileDown, Linkedin, Mail } from "lucide-react";
+import { formatarHoras, totalArea, totalMinutos } from "@/data/voos";
+import { resumoLidar } from "@/data/lidar";
+import { resumo360 } from "@/data/mapeamento360";
+import { trackEvent } from "@/lib/analytics";
 import profileImage from "@/assets/profile.jpg";
+
+const numeros = [
+  { valor: formatarHoras(totalMinutos), rotulo: "de voo com drone", href: "#voos" },
+  { valor: `≈ ${Math.round(totalArea).toLocaleString("pt-BR")} km²`, rotulo: "de área voada", href: "#voos" },
+  { valor: resumoLidar[0].valor, rotulo: "com LiDAR", href: "#lidar" },
+  { valor: resumo360[0].valor, rotulo: "de vias em 360°", href: "#mapeamento-360" },
+];
 
 const HeroSection = () => {
   return (
@@ -55,8 +66,8 @@ const HeroSection = () => {
               transition={{ delay: 0.4 }}
               className="text-lg md:text-xl text-muted-foreground max-w-xl mb-8 leading-relaxed"
             >
-              Especialista em Geotecnologias, Drones, LiDAR, Mapeamento 360° e SIG, 
-              transformando dados geoespaciais em soluções inteligentes para o território.
+              Drones, LiDAR, mapeamento 360° e SIG, do planejamento do voo à entrega
+              dos dados, com automação em Python.
             </motion.p>
 
             <motion.div
@@ -66,33 +77,48 @@ const HeroSection = () => {
               className="flex flex-wrap gap-4 justify-center md:justify-start"
             >
               <a
-                href="https://www.linkedin.com/in/jordy-monteiro"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/curriculo-jordy-monteiro.pdf"
+                download
+                onClick={() => trackEvent("cv_download", { link_location: "inicio" })}
                 className="btn-primary"
               >
-                <Linkedin size={20} />
-                LinkedIn
+                <FileDown size={20} />
+                Baixar currículo
               </a>
-              <a
-                href="mailto:jordymrj@gmail.com"
-                className="btn-outline"
-              >
+              <a href="#contato" className="btn-outline">
                 <Mail size={20} />
                 Entrar em contato
               </a>
               <a
-                href="https://wa.me/5583996555296"
+                href="https://www.linkedin.com/in/jordy-monteiro"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-outline"
               >
-                <MessageCircle size={20} />
-                WhatsApp
+                <Linkedin size={20} />
+                LinkedIn
               </a>
             </motion.div>
           </div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
+          className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4"
+        >
+          {numeros.map((n) => (
+            <a
+              key={n.rotulo}
+              href={n.href}
+              className="rounded-xl border border-border bg-card/50 px-4 py-4 text-center transition-colors hover:border-primary/50"
+            >
+              <span className="block font-display text-xl font-bold text-foreground md:text-2xl">{n.valor}</span>
+              <span className="mt-1 block text-xs text-muted-foreground md:text-sm">{n.rotulo}</span>
+            </a>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

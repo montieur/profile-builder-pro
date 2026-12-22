@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { GraduationCap, Award, Calendar, BookOpen } from "lucide-react";
+import { GraduationCap, Award, Calendar, BookOpen, ChevronDown } from "lucide-react";
 
 const education = [
   {
@@ -46,26 +46,11 @@ const education = [
       "Sistemas Embarcados para VANTs e Drones",
     ],
   },
-  {
-    degree: "Pós-Graduação Lato Sensu em Docência em Ciência e Tecnologia da Informação",
-    institution: "FACUMINAS",
-    type: "Pós-graduação Lato Sensu",
-    period: "Concluído em Abr 2026",
-    current: false,
-  },
-  {
-    degree: "Pós-Graduação Lato Sensu em Geomarketing e Inteligência de Mercado",
-    institution: "FACUMINAS",
-    type: "Pós-graduação Lato Sensu",
-    period: "Concluído em Fev 2025",
-    current: false,
-    disciplines: [
-      "Big Data e Gestão de Dados",
-      "Estatística Espacial e Geoestatística",
-      "Geoprocessamento Aplicado",
-      "Inteligência de Mercado",
-    ],
-  },
+];
+
+const outrasEspecializacoes = [
+  { nome: "Docência em Ciência e Tecnologia da Informação", detalhe: "FACUMINAS · Abr 2026" },
+  { nome: "Geomarketing e Inteligência de Mercado", detalhe: "FACUMINAS · Fev 2025" },
 ];
 
 const certifications = [
@@ -184,6 +169,20 @@ const EducationSection = () => {
                     )}
                   </motion.div>
                 ))}
+                <details className="group rounded-xl border border-border bg-card/40">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-5 py-3 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
+                    Outras pós-graduações ({outrasEspecializacoes.length})
+                    <ChevronDown size={18} className="text-muted-foreground transition-transform group-open:rotate-180" />
+                  </summary>
+                  <ul className="space-y-3 border-t border-border px-5 py-4">
+                    {outrasEspecializacoes.map((e) => (
+                      <li key={e.nome} className="text-sm">
+                        {e.nome}
+                        <span className="block text-xs text-muted-foreground">{e.detalhe}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               </div>
             </div>
 

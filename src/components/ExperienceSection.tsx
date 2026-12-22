@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Briefcase, MapPin, Calendar } from "lucide-react";
+import { resumoLidar } from "@/data/lidar";
 
 const experiences = [
   {
@@ -11,7 +12,13 @@ const experiences = [
     period: "Abril de 2025 – Atual",
     type: "Tempo integral",
     current: true,
-    description: "Atividades em SIG, SIG Web, aerofotogrametria, topografia e Plataforma ESRI. Planejamento e pilotagem de drones para captura de imagens aéreas. Processamento de imagens utilizando Metashape e Drone2Map. Perfilamento LiDAR aerotransportado, com geração de MDT, MDS e curvas de nível. Responsável pelo desenvolvimento e implementação de soluções de mapeamento terrestre 360° com panorâmicas georreferenciadas, integradas a sistemas geográficos.",
+    description: "Levantamentos com drone, LiDAR e mapeamento 360°, do planejamento à entrega em SIG e SIG Web.",
+    itens: [
+      `Perfilamento LiDAR aerotransportado de ${resumoLidar[0].valor} em três municípios, com geração de MDT, MDS e curvas de nível.`,
+      "Desenvolvimento e implementação da solução de mapeamento terrestre 360°, com panorâmicas georreferenciadas integradas a sistemas geográficos.",
+      "Planejamento e pilotagem de drones, com processamento em Metashape e Drone2Map.",
+      "Atividades em SIG, topografia e Plataforma ESRI.",
+    ],
   },
   {
     title: "Auxiliar de Processamento de Dados",
@@ -20,7 +27,7 @@ const experiences = [
     period: "Junho de 2021 – Março de 2025",
     type: "Tempo integral",
     current: false,
-    description: "Atividades na área de geotecnologia, com foco em SIG, SIG Web, aerofotogrametria, topografia e Plataforma ESRI. Planejamento, pilotagem de drones e execução de voos para captura de imagens aéreas. Processamento de imagens aéreas utilizando Metashape (Agisoft) e Drone2Map (ESRI).",
+    description: "Planejamento e execução de voos com drone e processamento das imagens em Metashape e Drone2Map. Produção em SIG e SIG Web na Plataforma ESRI e apoio em topografia.",
   },
   {
     title: "Auxiliar de Processamento de Dados (Estágio)",
@@ -29,7 +36,7 @@ const experiences = [
     period: "Agosto de 2018 – Agosto de 2020",
     type: "Estágio",
     current: false,
-    description: "Atividades de cunho da geotecnologia (SIG, aerofotogrametria, topografia e Plataforma ESRI).",
+    description: "Apoio em SIG, aerofotogrametria e topografia, com uso da Plataforma ESRI.",
   },
   {
     title: "Analista em Geoprocessamento",
@@ -38,7 +45,7 @@ const experiences = [
     period: "Abril de 2018 – Agosto de 2018",
     type: "Tempo integral",
     current: false,
-    description: "Planejamento e confecção de mapas de rotas escolares rurais do estado de Pernambuco e composição de custo dos seus respectivos municípios.",
+    description: "Mapas de rotas escolares rurais de Pernambuco e composição de custo por município.",
   },
   {
     title: "Analista em Geoprocessamento",
@@ -47,7 +54,7 @@ const experiences = [
     period: "Outubro de 2014 – Agosto de 2018",
     type: "Tempo integral",
     current: false,
-    description: "Instrução do software de processamento de imagens aéreas (VANT/drone), PhotoScan/Metashape e processamento de imagens aerofotogramétricas digitais.",
+    description: "Instrução no software PhotoScan/Metashape e processamento de imagens aerofotogramétricas de drone.",
   },
 ];
 
@@ -107,6 +114,13 @@ const ExperienceSection = () => {
                     <p className="text-sm text-muted-foreground mb-3">
                       {exp.description}
                     </p>
+                    {exp.itens && (
+                      <ul className="mb-4 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground marker:text-primary">
+                        {exp.itens.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    )}
 
                     <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
                       <span className="flex items-center gap-1">
