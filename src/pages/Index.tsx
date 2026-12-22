@@ -22,10 +22,10 @@ const Index = () => {
       <AboutSection />
       <WorkflowSection />
       <ExperienceSection />
+      <ProjectsSection />
       <VoosSection />
       <LidarSection />
       <Mapeamento360Section />
-      <ProjectsSection />
       <EducationSection />
       <SkillsSection />
       <PublicationsSection />
